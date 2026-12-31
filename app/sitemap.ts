@@ -1,11 +1,13 @@
 import type { MetadataRoute } from "next";
+import { services, servicePath } from "../lib/services";
+import { siteUrl } from "../lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://wasatchsafetyih.com";
-
+  // Omit lastmod until actual per-page edit dates are available.
   return [
-    "",
+    "/",
     "/services",
+    ...services.map(servicePath),
     "/industries",
     "/about",
     "/experience",
@@ -13,8 +15,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/faq",
     "/contact",
     "/privacy",
-  ].map((path) => ({
-    url: `${baseUrl}${path}`,
-    lastModified: new Date(),
-  }));
+  ].map((path) => ({ url: siteUrl(path) }));
 }

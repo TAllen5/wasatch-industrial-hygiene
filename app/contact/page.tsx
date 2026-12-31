@@ -1,10 +1,14 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "../../lib/site";
 import ConsultationForm from "./ConsultationForm";
 
-export const metadata: Metadata = { title: "Request a Consultation", description: "Request a professional consultation for exposure monitoring, safety support, OSHA compliance, training, or medical surveillance services." };
+export const metadata = pageMetadata(
+  "/contact",
+  "Request a Quote | Wasatch Industrial Hygiene & Safety",
+  "Contact Wasatch at (435) 830-4444 or request a consultation for air sampling, noise monitoring, OSHA consulting or occupational health support in Utah.",
+);
 
 const expectations = [
-  ["Direct professional review", "Your request is reviewed by the consulting team—not routed through a generic call center."],
+  ["Direct professional review", "Our consulting team reviews your request directly."],
   ["A focused first conversation", "We’ll clarify the operation, risk, desired outcome, and timing before recommending scope."],
   ["Practical next steps", "You’ll leave the initial discussion with a clearer path, even when the right answer is a focused assessment."],
 ];
@@ -14,8 +18,8 @@ export default function ContactPage() {
     <main>
       <section className="bg-slate-950 py-24 text-white">
         <div className="shell grid gap-10 lg:grid-cols-[1.1fr_.9fr] lg:items-end">
-          <div><p className="eyebrow text-sky-300">Request a consultation</p><h1 className="page-title mt-5 max-w-4xl">Bring us the concern. We’ll help define the right next step.</h1></div>
-          <p className="text-lg leading-8 text-slate-300">Whether you’re responding to an exposure question, preparing for a project, or strengthening a program, start with the facts you have. We’ll help organize what comes next.</p>
+          <div><p className="eyebrow text-sky-300">Request a consultation</p><h1 className="page-title mt-5 max-w-4xl">Request a project quote</h1></div>
+          <p className="text-lg leading-8 text-slate-300">Tell us where you work, what you need to evaluate and when the work takes place. We’ll review the details with you before we recommend a scope.</p>
         </div>
       </section>
 

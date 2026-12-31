@@ -3,15 +3,14 @@ import { Manrope } from "next/font/google";
 import "./globals.css";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
+import { origin, siteName } from "../lib/site";
 
 const manrope = Manrope({ subsets: ["latin"], variable: "--font-manrope", display: "swap" });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://wasatchsafetyih.com"),
-  title: { default: "Wasatch Industrial Hygiene & Safety | CIH & CSP Consulting", template: "%s | Wasatch Industrial Hygiene & Safety" },
-  description: "CIH- and CSP-led industrial hygiene, safety consulting, OSHA compliance, and occupational health support across the Western United States.",
-  keywords: ["industrial hygiene consultant Utah", "Certified Industrial Hygienist", "safety consultant", "OSHA compliance", "exposure monitoring", "medical surveillance"],
-  openGraph: { title: "Wasatch Industrial Hygiene & Safety", description: "Practical expertise for healthier, safer workplaces.", type: "website", url: "/" },
+  metadataBase: new URL(origin),
+  title: siteName,
+  description: "Industrial hygiene, safety consulting and occupational health support for employers in Utah and across the Western United States.",
 };
 
 export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#071927" };

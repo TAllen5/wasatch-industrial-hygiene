@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import MobileMenu from "./MobileMenu";
 
 const nav = [
   ["Services", "/services"],
@@ -22,13 +23,13 @@ export default function Header() {
           <a href="tel:+14358304444" className="text-sm font-semibold text-slate-200 transition hover:text-white">(435) 830-4444</a>
           <Link href="/contact" className="button bg-orange-600 text-white shadow-lg shadow-orange-950/20 hover:bg-orange-500">Request a Consultation</Link>
         </nav>
-        <details className="relative lg:hidden">
+        <MobileMenu>
           <summary className="cursor-pointer list-none rounded-lg border border-white/30 px-4 py-2 text-sm font-bold text-white hover:bg-white/10">Menu</summary>
           <nav className="absolute right-0 mt-3 grid w-64 gap-1 rounded-xl border border-slate-200 bg-white p-3 text-slate-900 shadow-xl" aria-label="Mobile navigation">
             {nav.map(([label, href]) => <Link key={href} href={href} className="rounded-lg px-4 py-3 font-semibold hover:bg-slate-100">{label}</Link>)}
             <Link href="/contact" className="button button-primary mt-2 text-center">Request a Consultation</Link>
           </nav>
-        </details>
+        </MobileMenu>
       </div>
     </header>
   );

@@ -1,13 +1,51 @@
-import type { Metadata } from "next";
 import Link from "next/link";
+import { services, servicePath } from "../../lib/services";
+import { pageMetadata } from "../../lib/site";
 
-export const metadata: Metadata = { title: "Industrial Hygiene & Safety Services", description: "Exposure monitoring, OSHA compliance, safety programs, training, and medical surveillance support for Western U.S. employers." };
+export const metadata = pageMetadata(
+  "/services",
+  "Industrial Hygiene & Safety Services in Utah | Wasatch",
+  "Compare workplace air sampling, noise surveys, ventilation reviews, OSHA audits, safety training and medical surveillance coordination for Utah employers.",
+);
 
-const groups = [
-  { title: "Industrial Hygiene & Exposure Science", intro: "Characterize workplace exposures and make confident control decisions with CIH-led technical support.", items: ["Personal and area air monitoring", "Noise dosimetry and sound mapping", "Respiratory hazard and program evaluations", "Chemical and SDS risk assessments", "Ventilation and local exhaust reviews", "Exposure control plans and technical reports"] },
-  { title: "Safety & OSHA Compliance", intro: "Close program gaps with solutions that work in the field—not policies that sit on a shelf.", items: ["Facility compliance audits", "Written safety and health programs", "Job hazard analyses and JSAs", "Incident investigation and corrective actions", "Confined space and LOTO support", "Contractor and project safety planning"] },
-  { title: "Occupational Health & Medical Surveillance", intro: "Connect exposure findings to effective, well-coordinated occupational health programs.", items: ["Exposure-based surveillance program design", "Respirator medical evaluation coordination", "Hearing conservation support", "Blood lead and chemical-specific surveillance", "Recordkeeping and employee notification support", "RN occupational health consultation"] },
-  { title: "Training & Program Implementation", intro: "Give employees and supervisors clear, relevant instruction tied to their actual work.", items: ["OSHA-required awareness training", "Hazard-specific workforce training", "Supervisor and competent-person development", "Custom facility and process content", "Program rollout and implementation support", "Training materials and documentation"] },
-];
-
-export default function ServicesPage() { return <main><section className="bg-slate-950 py-24 text-white"><div className="shell"><p className="eyebrow text-sky-300">Capabilities</p><h1 className="page-title mt-5 max-w-4xl">Technical depth without unnecessary complexity.</h1><p className="mt-7 max-w-3xl text-lg leading-8 text-slate-300">Targeted consulting support for immediate exposure questions, regulatory gaps, and long-term program improvement.</p></div></section><section className="shell py-24"><div className="grid gap-8 lg:grid-cols-2">{groups.map((group)=><article key={group.title} className="card p-8 md:p-10"><h2 className="text-3xl font-extrabold text-slate-950">{group.title}</h2><p className="mt-4 leading-7 text-slate-600">{group.intro}</p><ul className="prose-list mt-7 grid gap-3 text-slate-700">{group.items.map(x=><li key={x}>{x}</li>)}</ul></article>)}</div></section><section className="bg-slate-100 py-20"><div className="shell flex flex-col gap-7 md:flex-row md:items-center md:justify-between"><div><p className="eyebrow text-sky-800">Not sure where to start?</p><h2 className="mt-3 text-3xl font-extrabold text-slate-950">Describe the operation, concern, or deadline.</h2></div><Link href="/contact" className="button button-primary">Discuss Your Project</Link></div></section></main>; }
+export default function ServicesPage() {
+  return (
+    <main>
+      <section className="bg-slate-950 py-20 text-white">
+        <div className="shell">
+          <p className="eyebrow text-sky-300">Utah and the Western U.S.</p>
+          <h1 className="page-title mt-5 max-w-4xl text-balance">Industrial hygiene and safety services</h1>
+          <p className="mt-7 max-w-3xl text-lg leading-8 text-slate-300">
+            We work with employers in Salt Lake City, Tooele and across Utah. Choose a service to see what a site visit or program review can cover and what to share for an estimate.
+          </p>
+        </div>
+      </section>
+      <section aria-label="Consulting services" className="shell grid gap-6 py-16 md:grid-cols-2 lg:py-20">
+        {services.map((service) => (
+          <Link
+            key={service.slug}
+            href={servicePath(service)}
+            className="card group flex flex-col p-7 transition-colors hover:border-sky-700 focus-visible:outline-2 focus-visible:outline-sky-700 md:p-9"
+          >
+            <h2 className="text-2xl font-extrabold text-slate-950 group-hover:text-sky-800 md:text-3xl">{service.name}</h2>
+            <p className="mt-4 grow leading-7 text-slate-600">{service.summary}</p>
+            <span aria-hidden="true" className="mt-6 font-extrabold text-sky-800">See project details →</span>
+          </Link>
+        ))}
+      </section>
+      <section className="bg-slate-100 py-16">
+        <div className="shell flex flex-col gap-7 lg:flex-row lg:items-center lg:justify-between">
+          <div>
+            <p className="eyebrow text-sky-800">Planning a project?</p>
+            <h2 className="mt-3 text-3xl font-extrabold text-slate-950">Tell us what has changed at your site.</h2>
+            <p className="mt-4 leading-7 text-slate-600">
+              You can also review our <Link className="font-bold text-sky-800 underline" href="/experience">project examples</Link> or
+              {" "}<Link className="font-bold text-sky-800 underline" href="/capability">capability statement</Link>.
+            </p>
+          </div>
+          <Link href="/contact" className="button button-primary">Discuss your project</Link>
+        </div>
+      </section>
+    </main>
+  );
+}
