@@ -14,10 +14,12 @@ export function siteUrl(path: string) {
   return new URL(path, origin).href;
 }
 
+const businessImage = siteUrl("/industrial-hygiene-hero.webp");
+
 export function pageMetadata(path: string, title: string, description: string): Metadata {
   const url = siteUrl(path);
   const image = {
-    url: siteUrl("/industrial-hygiene-hero.webp"),
+    url: businessImage,
     width: 1672,
     height: 941,
     alt: "Industrial hygiene professionals in a manufacturing facility",
@@ -38,6 +40,7 @@ export const organization = {
   legalName: "Wasatch Industrial Hygiene and Safety, LLC",
   url: siteUrl("/"),
   logo: siteUrl("/logo.svg"),
+  image: businessImage,
   telephone: "+14358304444",
   email: "wasatch.ihandsafety@gmail.com",
   areaServed: serviceArea,
